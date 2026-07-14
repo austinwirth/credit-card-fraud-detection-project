@@ -1,0 +1,26 @@
+# Data (regenerable via ml/generate_data.py; small sample is committed)
+data/raw/*.csv
+!data/raw/sample_100.csv
+data/processed/
+
+# Trained model artifacts (regenerable via ml/train.py)
+ml/models/*.joblib
+ml/models/metrics.json
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+.ipynb_checkpoints/
+
+# Node
+node_modules/
+frontend/dist/
+
+# Environment / editor
+.env
+.env.local
+.vscode/
+.idea/
+.DS_Store
