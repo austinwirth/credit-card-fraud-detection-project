@@ -36,7 +36,7 @@ export default function ClassBalanceChart({ metrics }: { metrics: MetricsRespons
         </BarChart>
       </ResponsiveContainer>
       <p className="muted">
-        SMOTE synthesizes minority-class examples on the training split only — the test
+        SMOTE synthesizes minority-class examples on the training split only, the test
         set keeps the real-world {(metrics.dataset.fraud_rate * 100).toFixed(2)}% fraud rate.
       </p>
     </div>

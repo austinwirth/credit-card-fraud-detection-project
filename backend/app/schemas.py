@@ -1,5 +1,5 @@
 """Request/response schemas. Field names mirror ml/pipeline/features.py
-exactly — the backend builds its inference row from these same names."""
+exactly, the backend builds its inference row from these same names."""
 
 from typing import Literal
 

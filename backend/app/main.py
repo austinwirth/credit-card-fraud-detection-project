@@ -53,7 +53,7 @@ def predict(txn: TransactionInput):
 @app.get("/metrics")
 def metrics():
     if app.state.metrics is None:
-        raise HTTPException(status_code=404, detail="metrics.json not found — run ml/train.py")
+        raise HTTPException(status_code=404, detail="metrics.json not found, run ml/train.py")
     return app.state.metrics
 
 

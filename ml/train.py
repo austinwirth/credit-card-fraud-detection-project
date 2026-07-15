@@ -97,7 +97,7 @@ def main():
         if resampler is None:
             X_res, y_res = Xt_train, y_train
         else:
-            # Resample the TRAINING data only — val/test are never touched.
+            # Resample the TRAINING data only, val/test are never touched.
             X_res, y_res = resampler.fit_resample(Xt_train, y_train)
         if strategy == "smote":
             class_balance["train_after_smote"] = {

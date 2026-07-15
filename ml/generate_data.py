@@ -137,7 +137,7 @@ def legit_channel_and_card(rng, category):
 
 def legit_distance(rng, category):
     # Mostly near home; occasional legitimate travel, more so for the
-    # travel category — this is deliberate overlap with the geo archetype.
+    # travel category, this is deliberate overlap with the geo archetype.
     far_p = 0.30 if category == "travel" else 0.03
     if rng.random() < far_p:
         return round(float(rng.uniform(200, 3000)), 1)
@@ -240,13 +240,13 @@ def fraud_geo_anomaly(cust, merchant_pools, rng):
 
 def fraud_slow_burn(cust, merchant_pools, rng):
     """Account takeover: medium transactions at unfamiliar merchants over ~a
-    day, normal hours — intentionally the hardest archetype to detect."""
+    day, normal hours, intentionally the hardest archetype to detect."""
     unfamiliar = [c for c in MERCHANT_CATEGORIES if c not in cust["preferred_categories"]]
     start = random_timestamp(rng, LEGIT_HOUR_P)
     rows = []
     for _ in range(int(rng.integers(3, 6))):
         # Mostly unfamiliar merchants, but ~12% blend into the victim's
-        # normal habits — this is what keeps the archetype hard to detect
+        # normal habits, this is what keeps the archetype hard to detect
         if rng.random() < 0.12:
             category = str(rng.choice(cust["preferred_categories"]))
             merchant = pick_merchant(cust, category, merchant_pools, rng)

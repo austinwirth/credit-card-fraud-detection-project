@@ -2,7 +2,7 @@
 
 Fitting the scaler/encoder together with the model (inside one artifact)
 guarantees inference always applies the exact transformation seen in
-training — the classic failure mode of a hand-rolled separate scaler.
+training, the classic failure mode of a hand-rolled separate scaler.
 """
 
 from sklearn.compose import ColumnTransformer

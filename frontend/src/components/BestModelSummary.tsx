@@ -25,7 +25,7 @@ export default function BestModelSummary({ metrics }: { metrics: MetricsResponse
       </div>
       <p className="muted" style={{ marginTop: "1rem" }}>
         Tuning the decision threshold from the default 0.5 to {b.tuned_threshold.toFixed(3)} raised
-        F1 from {b["f1_at_0.5"].toFixed(3)} to {b.f1.toFixed(3)} — trading a little precision for
+        F1 from {b["f1_at_0.5"].toFixed(3)} to {b.f1.toFixed(3)}, trading a little precision for
         meaningfully higher recall, which matters when the base fraud rate is only{" "}
         {(metrics.dataset.fraud_rate * 100).toFixed(2)}%.
       </p>

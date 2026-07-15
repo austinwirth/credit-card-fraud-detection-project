@@ -22,7 +22,7 @@ export default function ConfusionMatrix({ matrix, modelName }: Props) {
 
   return (
     <div className="card">
-      <h2>Confusion matrix — {modelName.replace(/_/g, " ")}</h2>
+      <h2>Confusion matrix: {modelName.replace(/_/g, " ")}</h2>
       <div className="cm-grid">
         <div className="cm-axis" />
         <div className="cm-axis">Predicted legit</div>

@@ -23,7 +23,7 @@ function pick<T>(arr: readonly T[]): T {
   return arr[Math.floor(Math.random() * arr.length)];
 }
 
-/** Plausible values — roughly half the time it leans suspicious so both
+/** Plausible values, roughly half the time it leans suspicious so both
  * outcomes are easy to demo. */
 function randomTransaction(): TransactionInput {
   const suspicious = Math.random() < 0.5;

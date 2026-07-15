@@ -45,7 +45,7 @@ export default function MetricsTable({ metrics }: { metrics: MetricsResponse }) 
         </table>
       </div>
       <p className="muted" style={{ marginTop: "0.75rem" }}>
-        ⭐ = deployed model. Accuracy is omitted deliberately — at a{" "}
+        ⭐ = deployed model. Accuracy is omitted deliberately, at a{" "}
         {(metrics.dataset.fraud_rate * 100).toFixed(2)}% fraud rate, always predicting
         "legitimate" already scores {(100 - metrics.dataset.fraud_rate * 100).toFixed(2)}% accuracy.
       </p>
