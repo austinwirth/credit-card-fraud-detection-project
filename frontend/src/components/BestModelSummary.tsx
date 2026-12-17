@@ -11,6 +11,11 @@ function Stat({ label, value }: { label: string; value: string }) {
 
 export default function BestModelSummary({ metrics }: { metrics: MetricsResponse }) {
   const b = metrics.best_model;
+  // Same model evaluated at the default 0.5 cutoff, for a before/after comparison.
+  // Confusion matrices are [[tn, fp], [fn, tp]].
+  const atDefault = metrics.results.find((r) => r.strategy === b.strategy && r.model === b.name);
+  const [[, fpTuned], [fnTuned, tpTuned]] = b.confusion_matrix;
+  const totalFraud = tpTuned + fnTuned;
   return (
     <div className="card full-width">
       <h2>
@@ -24,10 +29,19 @@ export default function BestModelSummary({ metrics }: { metrics: MetricsResponse
         <Stat label="Threshold" value={b.tuned_threshold.toFixed(3)} />
       </div>
       <p className="muted" style={{ marginTop: "1rem" }}>
-        Tuning the decision threshold from the default 0.5 to {b.tuned_threshold.toFixed(3)} raised
-        F1 from {b["f1_at_0.5"].toFixed(3)} to {b.f1.toFixed(3)}, trading a little precision for
-        meaningfully higher recall, which matters when the base fraud rate is only{" "}
-        {(metrics.dataset.fraud_rate * 100).toFixed(2)}%.
+        Tuning the decision threshold on a held-out validation set moved it from the default 0.5 to{" "}
+        {b.tuned_threshold.toFixed(3)} and raised F1 from {b["f1_at_0.5"].toFixed(3)} to{" "}
+        {b.f1.toFixed(3)}.
+        {atDefault && (
+          <>
+            {" "}
+            On the test set, false alarms went from {atDefault.confusion_matrix[0][1]} to {fpTuned},
+            and frauds caught went from {atDefault.confusion_matrix[1][1]} to {tpTuned} of{" "}
+            {totalFraud}.
+          </>
+        )}{" "}
+        With a base fraud rate of only {(metrics.dataset.fraud_rate * 100).toFixed(2)}%, the cutoff
+        decides how many real frauds are caught versus how many good customers get flagged.
       </p>
     </div>
   );

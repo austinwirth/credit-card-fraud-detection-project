@@ -35,8 +35,11 @@ def evaluate_model(model, X_test, y_test, threshold=0.5):
 def best_f1_threshold(model, X_val, y_val):
     """Pick the probability threshold that maximizes F1 on a validation set.
 
-    The default 0.5 cutoff is poorly calibrated for a <1% base rate; tuning
-    the threshold trades a little precision for a large recall gain."""
+    After SMOTE the model's probabilities no longer match the real <1% base
+    rate, so 0.5 is an arbitrary cutoff. Tuning it on held-out data finds the
+    best precision/recall balance. Which way it moves depends on the model:
+    for the gradient boosting model here it rises well above 0.5, cutting
+    false alarms sharply at the cost of some recall."""
     y_prob = model.predict_proba(X_val)[:, 1]
     precision, recall, thresholds = precision_recall_curve(y_val, y_prob)
     # precision/recall have one more element than thresholds

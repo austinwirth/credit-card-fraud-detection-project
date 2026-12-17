@@ -2,7 +2,8 @@
 
 Compares three imbalance-handling strategies (none / random under-sampling /
 SMOTE) across four classifiers, evaluated on an untouched stratified test
-split that keeps the true fraud rate. The best SMOTE model (by F1) is
+split that keeps the true fraud rate. The best SMOTE model (by ROC-AUC),
+with its decision threshold tuned for F1 on a validation split, is
 serialized as the production artifact for the FastAPI backend, along with a
 metrics.json powering the frontend dashboard.
 

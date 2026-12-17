@@ -20,8 +20,23 @@ Fraud is only about 0.4% of the transactions, which is the main challenge. A mod
 
 - Generate data, then train four models: logistic regression, decision tree, random forest, gradient boosting
 - Handle the imbalance with SMOTE, and compare it against under-sampling and no resampling at all
-- Tune the decision threshold instead of just using 0.5
-- Gradient boosting worked best, around 0.97 ROC-AUC
+- Split into train, validation, and test sets before any resampling, so the test set keeps the real 0.4% fraud rate
+- Pick the best model by ROC-AUC, then tune its decision threshold on the validation set instead of just using 0.5
+- Gradient boosting with SMOTE worked best, around 0.97 ROC-AUC
+
+## Results
+
+From a run with the default seed (42), on a test set of about 30,000 transactions with 120 frauds:
+
+| Setup | Precision | Recall | F1 | What it means |
+| --- | --- | --- | --- | --- |
+| Gradient boosting, under-sampling, 0.5 cutoff | 0.05 | 0.92 | 0.10 | Catches most fraud but flags about 19 good transactions per real fraud |
+| Gradient boosting, SMOTE, 0.5 cutoff | 0.53 | 0.78 | 0.64 | 94 frauds caught, 82 false alarms |
+| Gradient boosting, SMOTE, tuned cutoff (0.88) | 0.87 | 0.64 | 0.74 | 77 frauds caught, 12 false alarms |
+
+The tuned cutoff came out well above 0.5. SMOTE trains the model on a 50/50 mix, so it rates fraud as far more likely than it really is, and raising the cutoff corrects for that. It cut false alarms by about 85% while giving up some recall. In a real system, where you set the cutoff depends on what a missed fraud costs compared to blocking a good customer's card.
+
+The slow account-takeover pattern is the hardest to catch, since it's built to look a lot like normal spending.
 
 ## Running it
 
